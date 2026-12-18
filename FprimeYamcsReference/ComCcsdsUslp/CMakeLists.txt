@@ -1,0 +1,9 @@
+register_fprime_module(
+    AUTOCODER_INPUTS
+        "${CMAKE_CURRENT_LIST_DIR}/ComCcsdsUslp.fpp"
+    HEADERS
+        "${CMAKE_CURRENT_LIST_DIR}/SubtopologyTopologyDefs.hpp"
+    DEPENDS
+        Svc_Subtopologies_ComCcsds
+    INTERFACE
+)

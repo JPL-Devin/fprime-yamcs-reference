@@ -53,9 +53,6 @@ void configureTopology(const TopologyState& state) {
 
     // Configure parameter database
     FileHandling::prmDb.configure("PrmDb.dat");
-
-    // File-backed AES-256 key shared by the SDLS encryptor/decryptor and YAMCS
-    keyManager.configure(state.sdlsKeyFile, SDLS_KEY_SIZE);
 }
 
 void setupTopology(const TopologyState& state) {

@@ -16,6 +16,10 @@ module ComCfg {
     @ Upper Bound on Fixed size of CCSDS AOS frames
     constant AosMaxFrameFixedSize = 1536
 
+    @ Fixed size of CCSDS USLP downlink frames: payload plus 16 octets of frame overhead. Kept equal to
+    @ TmFrameFixedSize, which fprime-yamcs reads to set the YAMCS frame link lengths.
+    dictionary constant UslpFrameFixedSize = TmFrameFixedSize
+
     @ Packet Version Numbers are 3 bits with only 2 currently valid values
     dictionary enum Pvn : U8 {
         SPACE_PACKET_PROTOCOL         = 0x0   @< Fully Featured CCSDS Space Packet Protocol
