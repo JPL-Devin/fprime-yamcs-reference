@@ -8,13 +8,12 @@
 
 // Subtopology PingEntries includes
 #include "Svc/Subtopologies/CdhCore/PingEntries.hpp"
-#include "Svc/Subtopologies/ComCcsdsSdls/PingEntries.hpp"
 #include "Svc/Subtopologies/DataProducts/PingEntries.hpp"
 #include "Svc/Subtopologies/FileHandling/PingEntries.hpp"
 
 // SubtopologyTopologyDefs includes
 #include "Svc/Subtopologies/CdhCore/SubtopologyTopologyDefs.hpp"
-#include "Svc/Subtopologies/ComCcsdsSdls/SubtopologyTopologyDefs.hpp"
+#include "FprimeYamcsReference/ComCcsdsUslp/SubtopologyTopologyDefs.hpp"
 #include "Svc/Subtopologies/DataProducts/SubtopologyTopologyDefs.hpp"
 #include "Svc/Subtopologies/FileHandling/SubtopologyTopologyDefs.hpp"
 
@@ -54,12 +53,6 @@ namespace PingEntries {
 // Definitions are placed within the same namespace as the FPP module that contains the topology.
 namespace FprimeYamcsReference {
 
-//! Default SDLS AES-256 key file, relative to the working directory; shared with YAMCS (--yamcs-sdls-key-file)
-static constexpr const char* DEFAULT_SDLS_KEY_FILE = "sdls.key";
-
-//! AES-256 key length in bytes, as required by Svc.Ccsds.AesGcmEncryptor/AesGcmDecryptor
-static constexpr FwSizeType SDLS_KEY_SIZE = 32;
-
 /**
  * \brief required type definition to carry state
  *
@@ -70,10 +63,8 @@ static constexpr FwSizeType SDLS_KEY_SIZE = 32;
 struct TopologyState {
     const char* hostname;   //!< Hostname for TCP communication
     U16 port;              //!< Port for TCP communication
-    const char* sdlsKeyFile; //!< Path to the 32-byte AES-256 SDLS key file shared with YAMCS
     CdhCore::SubtopologyState cdhCore;           //!< Subtopology state for CdhCore
     ComCcsds::SubtopologyState comCcsds;         //!< Subtopology state for ComCcsds
-    ComCcsdsSdls::SubtopologyState comCcsdsSdls; //!< Subtopology state for ComCcsdsSdls
     DataProducts::SubtopologyState dataProducts; //!< Subtopology state for DataProducts
     FileHandling::SubtopologyState fileHandling; //!< Subtopology state for FileHandling
 };

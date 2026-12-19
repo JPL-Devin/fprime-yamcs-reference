@@ -154,9 +154,6 @@ jobs:
         with:
           distribution: 'temurin'
           java-version: '17'
-      # Shared by YAMCS (fprime-gds.yml: yamcs-sdls-key-file) and the deployment (fprime-gds.yml: application-arguments -k)
-      - name: "Generate SDLS AES-256 key"
-        run: head -c 32 /dev/urandom > sdls.key
       - name: "Run integration tests"
         uses: nasa/fprime-actions/run-integration-tests@devel
         with:

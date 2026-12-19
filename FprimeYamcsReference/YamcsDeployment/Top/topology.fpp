@@ -16,7 +16,7 @@ module FprimeYamcsReference {
   # Subtopology instances
   # ----------------------------------------------------------------------
     instance CdhCore.Subtopology
-    instance ComCcsdsSdls.Subtopology
+    instance ComCcsdsUslp.Subtopology
     instance DataProducts.Subtopology
     instance FileHandling.Subtopology
     
@@ -32,7 +32,6 @@ module FprimeYamcsReference {
     instance timer
     instance comDriver
     instance cmdSeq
-    instance keyManager
 
   # ----------------------------------------------------------------------
   # Pattern graph specifiers
@@ -56,45 +55,39 @@ module FprimeYamcsReference {
   # Direct graph specifiers
   # ----------------------------------------------------------------------
 
-    connections ComCcsdsSdls_CdhCore {
+    connections ComCcsdsUslp_CdhCore {
       # Core events and telemetry to communication queue
-      CdhCore.Subtopology.eventsPktSend -> ComCcsdsSdls.Subtopology.comPacketQueueIn[ComCcsds.Ports_ComPacketQueue.EVENTS]
-      CdhCore.Subtopology.tlmSendPktSend -> ComCcsdsSdls.Subtopology.comPacketQueueIn[ComCcsds.Ports_ComPacketQueue.TELEMETRY]
+      CdhCore.Subtopology.eventsPktSend -> ComCcsdsUslp.Subtopology.comPacketQueueIn[ComCcsds.Ports_ComPacketQueue.EVENTS]
+      CdhCore.Subtopology.tlmSendPktSend -> ComCcsdsUslp.Subtopology.comPacketQueueIn[ComCcsds.Ports_ComPacketQueue.TELEMETRY]
 
       # Router to Command Dispatcher
-      ComCcsdsSdls.Subtopology.commandOut -> CdhCore.Subtopology.seqCmdBuff
-      CdhCore.Subtopology.seqCmdStatus -> ComCcsdsSdls.Subtopology.cmdResponseIn
+      ComCcsdsUslp.Subtopology.commandOut -> CdhCore.Subtopology.seqCmdBuff
+      CdhCore.Subtopology.seqCmdStatus -> ComCcsdsUslp.Subtopology.cmdResponseIn
 
     }
 
-    connections ComCcsdsSdls_FileHandling {
+    connections ComCcsdsUslp_FileHandling {
       # File Downlink to Communication Queue
-      FileHandling.Subtopology.fileDownlinkBufferSendOut -> ComCcsdsSdls.Subtopology.bufferQueueIn[ComCcsds.Ports_ComBufferQueue.FILE]
-      ComCcsdsSdls.Subtopology.bufferReturnOut[ComCcsds.Ports_ComBufferQueue.FILE] -> FileHandling.Subtopology.fileDownlinkBufferReturn
+      FileHandling.Subtopology.fileDownlinkBufferSendOut -> ComCcsdsUslp.Subtopology.bufferQueueIn[ComCcsds.Ports_ComBufferQueue.FILE]
+      ComCcsdsUslp.Subtopology.bufferReturnOut[ComCcsds.Ports_ComBufferQueue.FILE] -> FileHandling.Subtopology.fileDownlinkBufferReturn
 
       # Router to File Uplink
-      ComCcsdsSdls.Subtopology.fileUplinkOut -> FileHandling.Subtopology.fileUplinkBufferSendIn
-      FileHandling.Subtopology.fileUplinkBufferSendOut -> ComCcsdsSdls.Subtopology.fileUplinkReturnIn
+      ComCcsdsUslp.Subtopology.fileUplinkOut -> FileHandling.Subtopology.fileUplinkBufferSendIn
+      FileHandling.Subtopology.fileUplinkBufferSendOut -> ComCcsdsUslp.Subtopology.fileUplinkReturnIn
     }
 
     connections Communications {
       # ComDriver buffer allocations
-      comDriver.allocate      -> ComCcsdsSdls.Subtopology.commsBufferGetCallee
-      comDriver.deallocate    -> ComCcsdsSdls.Subtopology.commsBufferSendIn
+      comDriver.allocate      -> ComCcsdsUslp.Subtopology.commsBufferGetCallee
+      comDriver.deallocate    -> ComCcsdsUslp.Subtopology.commsBufferSendIn
 
       # ComDriver <-> ComStub (Uplink)
-      comDriver.$recv                     -> ComCcsdsSdls.Subtopology.drvReceiveIn
-      ComCcsdsSdls.Subtopology.drvReceiveReturnOut -> comDriver.recvReturnIn
+      comDriver.$recv                     -> ComCcsdsUslp.Subtopology.drvReceiveIn
+      ComCcsdsUslp.Subtopology.drvReceiveReturnOut -> comDriver.recvReturnIn
 
       # ComStub <-> ComDriver (Downlink)
-      ComCcsdsSdls.Subtopology.drvSendOut      -> comDriver.$send
-      comDriver.ready         -> ComCcsdsSdls.Subtopology.drvConnected
-    }
-
-    connections SdlsKeys {
-      # AES-256-GCM key requests from the SDLS encryptor/decryptor to the file-backed key manager
-      ComCcsdsSdls.decryptor.keyGet -> keyManager.keyGet
-      ComCcsdsSdls.encryptor.keyGet -> keyManager.keyGet
+      ComCcsdsUslp.Subtopology.drvSendOut      -> comDriver.$send
+      comDriver.ready         -> ComCcsdsUslp.Subtopology.drvConnected
     }
 
     connections FileHandling_DataProducts {
@@ -112,8 +105,8 @@ module FprimeYamcsReference {
       rateGroup1.RateGroupMemberOut[0] -> CdhCore.Subtopology.tlmSendRun
       rateGroup1.RateGroupMemberOut[1] -> FileHandling.Subtopology.fileDownlinkRun
       rateGroup1.RateGroupMemberOut[2] -> systemResources.run
-      rateGroup1.RateGroupMemberOut[3] -> ComCcsdsSdls.Subtopology.comQueueRun
-      rateGroup1.RateGroupMemberOut[4] -> ComCcsdsSdls.Subtopology.aggregatorTimeout
+      rateGroup1.RateGroupMemberOut[3] -> ComCcsdsUslp.Subtopology.comQueueRun
+      rateGroup1.RateGroupMemberOut[4] -> ComCcsdsUslp.Subtopology.aggregatorTimeout
       rateGroup1.RateGroupMemberOut[5] -> FileHandling.Subtopology.fileManagerSchedIn
       rateGroup1.RateGroupMemberOut[6] -> CdhCore.Subtopology.cmdDispRun
 
@@ -124,7 +117,7 @@ module FprimeYamcsReference {
       # Rate group 3
       rateGroupDriver.CycleOut[Ports_RateGroups.rateGroup3] -> rateGroup3.CycleIn
       rateGroup3.RateGroupMemberOut[0] -> CdhCore.Subtopology.healthRun
-      rateGroup3.RateGroupMemberOut[1] -> ComCcsdsSdls.Subtopology.bufferManagerSchedIn
+      rateGroup3.RateGroupMemberOut[1] -> ComCcsdsUslp.Subtopology.bufferManagerSchedIn
       rateGroup3.RateGroupMemberOut[2] -> DataProducts.Subtopology.dpBufferManagerSchedIn
       rateGroup3.RateGroupMemberOut[3] -> DataProducts.Subtopology.dpWriterSchedIn
       rateGroup3.RateGroupMemberOut[4] -> DataProducts.Subtopology.dpMgrSchedIn
